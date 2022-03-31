@@ -11,4 +11,3 @@
 
    Lastly, there is a more "general" org-roam predicate ~org-roam-node-poi-or-moc-p~ (I call it more general as its not about the contents of the zetteldesk) which checks if a node has the tag POI or the tag MOC, which is used in ~zetteldesk-node-insert-if-poi-or-moc~ a convenience function discussed in the above section.
 
-   There is no predicate function for info nodes, because as discussed above they use a different mechanism due to not being persistent buffers.
