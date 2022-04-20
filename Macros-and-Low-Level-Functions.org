@@ -9,7 +9,9 @@ So ~org-roam-node-sort-by-backlinks~ is a sorting function that sorts according 
 Then, we have two query functions for org roam using ~org-roam-db-query~.
 ~org-roam-backlink-query~ is a modified version of the querying function that the persistent org-roam buffer uses. It finds the list of nodes that are backlinked to the ~org-roam-node-at-point~. ~org-roam-backlink-query*~ is a modification of this which takes a node as its argument instead of using the one at point. Both have their uses in functions of the package.
 
-Finally, for handling ~zetteldesk-ref.el~'s features, I needed a variation of ~org-roam-node-read~ that takes a list of nodes as an argument instead of taking it from ~org-roam-node-list~. For this, I wrote ~org-roam-node-read--completions*~ and ~org-roam-node-read*~, which are almost identical to their original versions but taking the list of nodes from its args. 
+For handling ~zetteldesk-ref.el~'s features, I needed a variation of ~org-roam-node-read~ that takes a list of nodes as an argument instead of taking it from ~org-roam-node-list~. For this, I wrote ~org-roam-node-read--completions*~ and ~org-roam-node-read*~, which are almost identical to their original versions but taking the list of nodes from its args. 
+
+For ~zetteldesk-remark.el~, there is another low-level helper function, ~org-top-level-heading-title~. This function finds a heading's title, but ensures the title it returns is that of a top level heading, something required for that extension's utilities.
 
 * Macros
 Besides these and the [[https://github.com/Vidianos-Giannitsis/zetteldesk.el/wiki/All-About-Predicate-Functions][predicate functions]] which this package uses, it defines a few macros for helping in various repetitive things. The first one is for some of the more obscure predicate functions. ~zetteldesk-org-buffer-p~ and ~zetteldesk-pdf-p~ are two predicates that check for buffers that are part of the zetteldesk and have a specific major-mode. I have implmented a macro ~zetteldesk-mode-buffer-p~, which given a buffer and a major-mode will return the correct predicate function needed.
