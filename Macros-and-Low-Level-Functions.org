@@ -18,8 +18,10 @@ Besides these and the [[https://github.com/Vidianos-Giannitsis/zetteldesk.el/wik
 
 Then, I have macros for implementing the low-level functiosn that given a buffer adds or removes it to/from the zetteldesk. These are ~zetteldesk--add-buffer~ and ~zetteldesk--remove-buffer~. The interactive functions ~zetteldesk-add-to-desktop~ and ~zetteldesk-remove-from-desktop~ which select a buffer and add/remove it from the zetteldesk are essentially interactive calls to these macros. The other add and remove functions use these macros somewhere, but need some more stuff obviously.
 
-Then for the zetteldesk-insert functions I have two more macros. The first is
+Then for the zetteldesk-insert functions I have three more macros. The first is
 ~zetteldesk-insert-location~. It was recommended to me on reddit, that the insertion functions should be able to operate on the current buffer if you so desire instead of the zetteldesk-scratch. The variable that controls this behaviour is
 ~zetteldesk-insert-scratch-or-current-buffer~, which by default inserts to the scratch. The macro implements an ~if~ expression to decide the insertion location. All the insert functions use this macro to decide where they should act.
 
-The other macro is ~zetteldesk-insert-switch-to-scratch~. Basically, most of the ~zetteldesk-insert~ functions when given the universal-argument (C-u) switch to the zetteldesk-scratch in a split with the current buffer. As this is in most of these functions, it is very useful to implement as a macro.
+The second one is ~zetteldesk-insert-switch-to-scratch~. Basically, most of the ~zetteldesk-insert~ functions when given the universal-argument (C-u) switch to the zetteldesk-scratch in a split with the current buffer. As this is in most of these functions, it is very useful to implement as a macro.
+
+The final one is ~zetteldesk--replace-title~. This macro's purpose is to replace the string "#+title: " with "* ". Every insertion function that acts on an org-document (spoiler alert there's 4 of them) needs this behaviour. As ~replace-string~ is meant only for interactive use, this is a bit complicated to have to write 4 times, so this macro comes in handy for that.
