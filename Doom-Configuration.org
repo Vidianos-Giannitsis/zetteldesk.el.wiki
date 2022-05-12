@@ -8,12 +8,12 @@ you need to configure it in =config.el=.
 Below is a configuration that contains all options (using the Doom ~map!~ macro instead of the ~use-package~ ~:bind~ option; feel free to do that instead).
 You can leave as is, or you can take out what you don't plan to use.
 If you take out the hydra option, you can also take out ~(require 'zetteldesk-kb)~.
-If you use ~:bind~ instead of ~map!~, you can remove ~:after org-roam~, and you will need to put ~(setq zetteldesk-hydra-prefix (kbd "YOUR KEYBIND HERE"))~ under ~:init~.
+If you use ~:bind~ instead of ~map!~, you can remove ~:after org-roam~, and you will need to put ~(setq zetteldesk-kb-hydra-prefix (kbd "YOUR KEYBIND HERE"))~ under ~:init~.
 #+begin_src elisp
 (use-package! zetteldesk
   :after org-roam
   :config
-  (setq zetteldesk-hydra-prefix (kbd "M-p"))
+  (setq zetteldesk-kb-hydra-prefix (kbd "M-p"))
   (zetteldesk-mode)
   (require 'zetteldesk-kb)
   (map! :prefix ("C-c z" . "zetteldesk")

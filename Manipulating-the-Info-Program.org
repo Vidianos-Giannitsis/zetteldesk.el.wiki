@@ -1,7 +1,28 @@
 
-The Info program is emacs' built-in documentation viewer. Its a great program for viewing documentation. However, it has always annoyed me how there is not a very clear way (at least one that I know of, there might be one, as all the backbone needed for something like that is in the Info program's source code) for saving specific info nodes and being able to switch between them faster. In the optional extension ~zetteldesk-info.el~ included in this repository, I try to solve some of these with the infrastructure developed for the zetteldesk. But, the info buffer is a persistent buffer so the buffer-local shenanigans used in the others don't work in it. This wasn't that hard to do though. All you need to worry about is that if you run ~zetteldesk-add-info-node-to-desktop~ when on an info node, that node will be added to the zetteldesk. Similarly ~zetteldesk-remove-info-node-from-desktop~ prompts you to select an info node you added to the desktop and removes it from it. 
+The Info program is emacs' built-in documentation viewer. Its a great program for viewing documentation. However, it has always annoyed me how there is not a very clear way (at least one that I know of, there might be one, as all the backbone needed for something like that is in the Info program's source code) for saving specific info nodes and being able to switch between them faster. In the optional extension ~zetteldesk-info.el~ included in this repository, I try to solve some of these with the infrastructure developed for the zetteldesk. But, the info buffer is a persistent buffer so the buffer-local shenanigans used in the others don't work in it. This wasn't that hard to do though. All you need to worry about is that if you run ~zetteldesk-info-add-info-node-to-desktop~ when on an info node, that node will be added to the zetteldesk. Similarly ~zetteldesk-info-remove-info-node-from-desktop~ prompts you to select an info node you added to the desktop and removes it from it. 
 
 Once you have a few info-nodes, you can use ~zetteldesk-info-goto-node~ which is a filtered ~Info-goto-node~ in a broad sense. You may not be so familiar with this function so let me explain it a bit. ~Info-goto-node~, given a node will go to that info node. This function shows you a list of info nodes that are part of the zetteldesk and when you select one it magically takes you to that very node on the info program.
 
-For inserting the contents of an info node, I have made the function ~zetteldesk-insert-info-contents~. It prompts you for an info node you saved to the zetteldesk and inserts it to the scratch buffer in a way very similar to how the system handles pdfs. It inserts a heading with the name "Supportive Material - " info_node " (Info)" where info_node is the node's name as captured by ~Info-copy-current-node-name~. It also does not insert the first two lines of the Info buffer which have the contextual links of the node, as they don't really make sense when you are seeing the node in isolation in the zetteldesk-scratch buffer. However, I have also added a link inside the heading which takes you directly to the node inside the Info program so you can see the node in its context if you so desire.
+For inserting the contents of an info node, I have made the function ~zetteldesk-info-insert-contents~. It prompts you for an info node you saved to the zetteldesk and inserts it to the scratch buffer in a way very similar to how the system handles pdfs. It inserts a heading with the name "Supportive Material - " info_node " (Info)" where info_node is the node's name as captured by ~Info-copy-current-node-name~. It also does not insert the first two lines of the Info buffer which have the contextual links of the node, as they don't really make sense when you are seeing the node in isolation in the zetteldesk-scratch buffer. However, I have also added a link inside the heading which takes you directly to the node inside the Info program so you can see the node in its context if you so desire.
 
+To add these 4 functions to the hydras of ~zetteldesk-kb.el~ if you want to, you can add this code to your config.
+
+#+BEGIN_SRC elisp
+
+  (pretty-hydra-define+ zetteldesk-add-hydra ()
+    ("Other"
+     (("i" zetteldesk-info-add-info-node-to-desktop "Add Info Node"))))
+
+  (pretty-hydra-define+ zetteldesk-remove-hydra ()
+    ("Other"
+     (("i" zetteldesk-info-remove-info-node-from-desktop "Remove Info Node"))))
+
+  (pretty-hydra-define+ zetteldesk-main-hydra ()
+    ("Filter Functions"
+     (("I" zetteldesk-info-goto-node "Go to Zetteldesk Info Node"))))
+
+  (pretty-hydra-define+ zetteldesk-insert-hydra ()
+    ("Supplementary Material to *zetteldesk-scratch*"
+     (("I" zetteldesk-info-insert-contents "Info Node Contents + Link to context"))))
+
+#+END_SRC
