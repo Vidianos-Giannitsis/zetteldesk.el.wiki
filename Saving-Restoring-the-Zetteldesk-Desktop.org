@@ -1,0 +1,16 @@
+
+Saving the current ~zetteldesk-desktop~ was a feature I wanted to implement for a while but due to it being a bit complicated a held back with it a bit. Since it was recommended to me in issue #9 however I decided to work on it and its done now. This section of the wiki is to guide you through this feature better.
+
+Saving the desktop is done with the ~zetteldesk-save-state~ function. The low-level function this depends on is ~zetteldesk-buffer-list~ a function which collects a list of all file names whose buffers are in the current ~zetteldesk-desktop~. That function also prompts for an identifier string which becomes the car of the list so it can be identified when restoring the desktop. Due to technical issues, this function can't use ~zetteldesk-p~ to find which buffers are in the ~zetteldesk-desktop~ so it uses ~zetteldesk-p*~ a simple reimplementation of that function. What ~zetteldesk-save-state~ essentially does is inserts an ~add-to-list~ statement to add this list to the list ~zetteldesk-saved-states~ which stores all such lists. It inserts this in the file that the variable ~zetteldesk-saved-state-file~ mentions which is by default "~/.emacs.d/libs/zetteldesk-saves.el". The rest of the function tries to control where this statement is placed.
+
+Note that the file in ~zetteldesk-saved-state-file~ needs to be in your load-path. What I do in my config is add the directory "~/.emacs.d/libs" and all its subdirectories to the load-path and place any external file I need for my config in that location using this code snippet
+
+#+BEGIN_SRC elisp
+(let ((default-directory  "~/.emacs.d/libs/"))
+  (normal-top-level-add-to-load-path '("."))
+  (normal-top-level-add-subdirs-to-load-path))
+#+END_SRC
+
+If you prefer something else feel free to change the location of this file.
+
+Then, we move on to restoring this saved state. That is arguably an easier task than saving it in a way where you can locate it in the future. But since the saving as described above works, restoring is essentially a simple ~mapcar~ expression to add every file in the list that was stored in ~zetteldesk-saved-states~ to the current ~zetteldesk-desktop~. However, there are two things that are worth mentioning. First, you need to select which save-state you want to load. Typically the list ~zetteldesk-saved-states~ will have a few lists so a ~completing-read~ is required. This is where the identifier string mentioned above comes into play. As they are the ~car~ of the lists they are what appears on completing read, which then passes the ~cdr~ of the selected list (which is all the files in that save-state) to the ~mapcar~. Also, another important part is that these lists do not hold buffers or nodes or anything like that. To make this function better and more universally between sessions, it stores files, therefore a ~zetteldesk-add-file-to-desktop~ function needed to be implemented similarly to the other already existing addition functions. This one is not interactive as I don't consider it as practical as the existing interactive addition functions.
