@@ -5,7 +5,8 @@ First thing is all functions here are prefixed with ~zetteldesk-ref-citar-~ inst
 
 For addition, removal, filtering with the org-roam UI and inserting, the functions ~zetteldesk-ref-citar-add-node-to-desktop~, ~zetteldesk-ref-citar-remove-node-from-desktop~, ~zetteldesk-ref-citar-find-ref-node~, ~zetteldesk-ref-citar-insert-ref-node-contents~ are all essentially faithful ports of their ~zetteldesk-ref~ implementations with the only change being that they get their node list using the Citar backend (which btw also seems a bit faster to me than the ~bibtex-completion~ functions, although the difference is quite small).
 
-For filtering with the native UI of the bibliographic manager (like with ~zetteldesk-ref-ivy-bibtex-with-notes~), things are obviously quite different. The function that does this kind of functionality is ~zetteldesk-ref-citar-open-notes~ while the filter it uses is the function ~zetteldesk-ref-citar-has-note~ which is a combination of ~citar-has-note~ the filter ~citar-open-notes~ uses and the filter function used in ~zetteldesk-ref-ivy-bibtex-with-notes~ (which checks if the entry's citekey is part of the list of citekeys in ref notes that are part of the ~zetteldesk-desktop~, which is collected with ~zetteldesk-ref-citar-citekey-from-node~, a function also faithfully ported from ~zetteldesk-ref.el~). However, this predicate is more efficiently written (uses iteration instead of a ~cl-loop~) and therefore the performance difference between ~zetteldesk-ref-ivy-bibtex-with-notes~ and ~zetteldesk-ref-citar-open-notes~ is actually noticeable.
+For filtering with the native UI of the bibliographic manager (like with ~zetteldesk-ref-ivy-bibtex-with-notes~), things are obviously quite different. The function that does this kind of functionality is ~zetteldesk-ref-citar-open-note~
+which works just like ~citar-open-notes~ with a small difference. That function gets its collection of notes using the ~citar-get-notes~ function which by default will return a list of all notes associated to a bib entry. However, it accepts as an argument a list of keys to use instead. Therefore, if given the result of ~zetteldesk-ref-citar-key-from-node~ (which is a list of citekeys associated to nodes ala ~zetteldesk-ref-citekey-from-node~ with the "cite:" prefix org-roam adds removed) it can act as a filtered version of ~citar-open-notes~ which only displays notes in the current ~zetteldesk-desktop~. It is notable to say that this function is also significantly faster than ~zetteldesk-ref-ivy-bibtex-with-notes~ (presumably due to some underlying optimization of the Citar database).
 
 That's all for the differences. However there's also the code for adding these commands to ~zetteldesk-kb~ hydras. This is below
 
@@ -20,7 +21,7 @@ That's all for the differences. However there's also the code for adding these c
      (("r" zetteldesk-ref-find-ref-node))
 
      "Citar UI"
-     (("c" zetteldesk-ref-citar-open-notes))))
+     (("c" zetteldesk-ref-citar-open-note))))
 
   (pretty-hydra-define+ zetteldesk-add-hydra ()
     ("Org-Roam"
