@@ -6,7 +6,6 @@ However, there's tons more info about the package here, so you can see the other
 - A description of some low-level functions of the package and macros defined for defining the various addition, removal and insertion functions [[https://github.com/Vidianos-Giannitsis/zetteldesk.el/wiki/Macros-and-Low-Level-Functions][here]]
 With these two, you have all the knowledge needed to extend this package if you so desire. This is a description of all the low level stuff the package does.
 - If you need some inspiration, you can also check some things about my workflow using this package [[https://github.com/Vidianos-Giannitsis/zetteldesk.el/wiki/A-Sample-Workflow][here]]
-- You can also check some details on doom-related configurations [[https://github.com/Vidianos-Giannitsis/zetteldesk.el/wiki/Doom-Configuration][here]]
 Then, there are sections for the optional extensions of zetteldesk.el, explaining each one with the attention I believe they need.
 - First, there's the [[https://github.com/Vidianos-Giannitsis/zetteldesk.el/wiki/Manipulating-the-Info-Program][zetteldesk-info.el docs]], integrating zetteldesk.el with the info program for viewing documentation
 - A specialized behaviour for dealing with literature notes in zetteldesk-ref.el ([[https://github.com/Vidianos-Giannitsis/zetteldesk.el/wiki/Handling-Literature-Notes][docs]]), as I didn't find the typical node behaviour I defined ample for my uses with literature notes
